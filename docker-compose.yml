@@ -1,0 +1,47 @@
+# Infrastructure for the later blocks (06+): Postgres and Redis.
+# Blocks 01–05 are pure logic and need none of this.
+#
+#   docker compose up -d        # start
+#   docker compose ps           # check health
+#   docker compose down         # stop (keeps volumes)
+#   docker compose down -v      # stop and wipe data
+#
+# Connection strings (also mirrored in .env.example):
+#   postgres://lab:lab@localhost:5432/lab
+#   redis://localhost:6379
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sdl-postgres
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+      POSTGRES_DB: lab
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: sdl-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+  redisdata:

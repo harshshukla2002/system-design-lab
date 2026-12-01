@@ -1,0 +1,19 @@
+{
+  "name": "system-design-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Harsh's daily system-design implementation lab — one concept at a time, each proven by a test.",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:block": "vitest run blocks",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}
